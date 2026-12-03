@@ -1,0 +1,72 @@
+<!--META
+{
+  "order": 40,
+  "tool": true,
+  "nav_title": "Mehrwertsteuer-Rechner",
+  "teaser": "Netto in Brutto und Brutto in Netto umrechnen, mit 19 % oder 7 %.",
+  "title": "Mehrwertsteuer-Rechner: Brutto Netto berechnen (19 % & 7 %)",
+  "description": "Mehrwertsteuer-Rechner online: Netto in Brutto oder Brutto in Netto umrechnen mit 19 %, 7 % oder eigenem Steuersatz. Mit Formeln und Beispielen. Kostenlos.",
+  "h1": "Mehrwertsteuer-Rechner",
+  "lead": "Rechne Netto in Brutto oder Brutto in Netto um. Das Ergebnis siehst du sofort, während du tippst.",
+  "script": "mwst.js",
+  "faq": [
+    ["Wie rechne ich Netto in Brutto um?", "Du multiplizierst den Nettobetrag mit 1,19 (bei 19 %) bzw. mit 1,07 (bei 7 %). Beispiel: 100 € netto × 1,19 = 119 € brutto."],
+    ["Wie rechne ich Brutto in Netto um?", "Du teilst den Bruttobetrag durch 1,19 (bei 19 %) bzw. durch 1,07 (bei 7 %). Beispiel: 119 € brutto ÷ 1,19 = 100 € netto. Ein häufiger Fehler ist, einfach 19 % vom Bruttobetrag abzuziehen. Das ergibt 96,39 € und ist falsch."],
+    ["Wie berechne ich nur die Mehrwertsteuer aus einem Bruttobetrag?", "Bei 19 % teilst du den Bruttobetrag durch 119 und multiplizierst mit 19. Bei 7 % teilst du durch 107 und multiplizierst mit 7. Aus 119 € brutto stecken also 19 € Mehrwertsteuer."],
+    ["Wann gilt der ermäßigte Steuersatz von 7 %?", "Der ermäßigte Satz von 7 % gilt unter anderem für die meisten Lebensmittel, Bücher und Zeitschriften, Übernachtungen in Hotels, den öffentlichen Nahverkehr und kulturelle Veranstaltungen. Seit dem 1. Januar 2026 gilt er auch wieder für Speisen in der Gastronomie, Getränke werden dort aber weiterhin mit 19 % besteuert."],
+    ["Ist Mehrwertsteuer dasselbe wie Umsatzsteuer?", "Ja. Umsatzsteuer ist der offizielle Begriff im Gesetz, Mehrwertsteuer der umgangssprachliche. Gemeint ist dieselbe Steuer."]
+  ]
+}
+META-->
+<div class="card tool" id="calc">
+  <div class="grid">
+    <div>
+      <label for="betrag">Betrag (€)</label>
+      <input id="betrag" inputmode="decimal" value="100">
+    </div>
+    <div>
+      <label>Der Betrag ist …</label>
+      <div class="radio-row">
+        <label><input type="radio" name="art" value="netto" checked> netto</label>
+        <label><input type="radio" name="art" value="brutto"> brutto</label>
+      </div>
+    </div>
+    <div>
+      <label>Steuersatz</label>
+      <div class="radio-row">
+        <label><input type="radio" name="satz" value="19" checked> 19 %</label>
+        <label><input type="radio" name="satz" value="7"> 7 %</label>
+        <label><input type="radio" name="satz" value="eigen"> eigener</label>
+      </div>
+    </div>
+    <div id="eigen-box" style="display:none">
+      <label for="eigen">Eigener Steuersatz (%)</label>
+      <input id="eigen" inputmode="decimal" value="20">
+    </div>
+  </div>
+  <div class="result" id="out" aria-live="polite"></div>
+</div>
+
+<section class="seo-content">
+  <h2>Formeln zur Mehrwertsteuer</h2>
+  <table class="data">
+    <tr><th>Du suchst</th><th>bei 19 %</th><th>bei 7 %</th></tr>
+    <tr><td>Brutto aus Netto</td><td>Netto × 1,19</td><td>Netto × 1,07</td></tr>
+    <tr><td>Netto aus Brutto</td><td>Brutto ÷ 1,19</td><td>Brutto ÷ 1,07</td></tr>
+    <tr><td>MwSt. aus Netto</td><td>Netto × 0,19</td><td>Netto × 0,07</td></tr>
+    <tr><td>MwSt. aus Brutto</td><td>Brutto ÷ 119 × 19</td><td>Brutto ÷ 107 × 7</td></tr>
+  </table>
+
+  <h2>Beispiele</h2>
+  <table class="data">
+    <tr><th>Netto</th><th>MwSt. 19 %</th><th>Brutto 19 %</th><th>MwSt. 7 %</th><th>Brutto 7 %</th></tr>
+    <tr><td>10,00 €</td><td>1,90 €</td><td>11,90 €</td><td>0,70 €</td><td>10,70 €</td></tr>
+    <tr><td>50,00 €</td><td>9,50 €</td><td>59,50 €</td><td>3,50 €</td><td>53,50 €</td></tr>
+    <tr><td>100,00 €</td><td>19,00 €</td><td>119,00 €</td><td>7,00 €</td><td>107,00 €</td></tr>
+    <tr><td>500,00 €</td><td>95,00 €</td><td>595,00 €</td><td>35,00 €</td><td>535,00 €</td></tr>
+    <tr><td>1.000,00 €</td><td>190,00 €</td><td>1.190,00 €</td><td>70,00 €</td><td>1.070,00 €</td></tr>
+  </table>
+
+  <h2>Mehrwertsteuer auf der Rechnung richtig ausweisen</h2>
+  <p>Auf einer Rechnung musst du den Nettobetrag, den Steuersatz, den Steuerbetrag und den Bruttobetrag getrennt angeben. Bei Positionen mit unterschiedlichen Steuersätzen wird die Steuer je Steuersatz ausgewiesen. Mit unserem <a href="../rechnung-erstellen/">kostenlosen Rechnungsgenerator</a> passiert das automatisch. Als Kleinunternehmer weist du keine Mehrwertsteuer aus; ob das für dich gilt, zeigt der <a href="../kleinunternehmer-rechner/">Kleinunternehmer-Check</a>.</p>
+</section>

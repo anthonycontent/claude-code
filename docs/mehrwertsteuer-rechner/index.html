@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mehrwertsteuer-Rechner: Brutto Netto berechnen (19 % &amp; 7 %)</title>
+<meta name="description" content="Mehrwertsteuer-Rechner online: Netto in Brutto oder Brutto in Netto umrechnen mit 19 %, 7 % oder eigenem Steuersatz. Mit Formeln und Beispielen. Kostenlos.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://anthonycontent.github.io/claude-code/mehrwertsteuer-rechner/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mehrwertsteuer-Rechner: Brutto Netto berechnen (19 % &amp; 7 %)">
+<meta property="og:description" content="Mehrwertsteuer-Rechner online: Netto in Brutto oder Brutto in Netto umrechnen mit 19 %, 7 % oder eigenem Steuersatz. Mit Formeln und Beispielen. Kostenlos.">
+<meta property="og:url" content="https://anthonycontent.github.io/claude-code/mehrwertsteuer-rechner/">
+<meta property="og:locale" content="de_DE">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231f6f4a'/><text x='50' y='70' font-size='60' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'>R</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie rechne ich Netto in Brutto um?", "acceptedAnswer": {"@type": "Answer", "text": "Du multiplizierst den Nettobetrag mit 1,19 (bei 19 %) bzw. mit 1,07 (bei 7 %). Beispiel: 100 € netto × 1,19 = 119 € brutto."}}, {"@type": "Question", "name": "Wie rechne ich Brutto in Netto um?", "acceptedAnswer": {"@type": "Answer", "text": "Du teilst den Bruttobetrag durch 1,19 (bei 19 %) bzw. durch 1,07 (bei 7 %). Beispiel: 119 € brutto ÷ 1,19 = 100 € netto. Ein häufiger Fehler ist, einfach 19 % vom Bruttobetrag abzuziehen. Das ergibt 96,39 € und ist falsch."}}, {"@type": "Question", "name": "Wie berechne ich nur die Mehrwertsteuer aus einem Bruttobetrag?", "acceptedAnswer": {"@type": "Answer", "text": "Bei 19 % teilst du den Bruttobetrag durch 119 und multiplizierst mit 19. Bei 7 % teilst du durch 107 und multiplizierst mit 7. Aus 119 € brutto stecken also 19 € Mehrwertsteuer."}}, {"@type": "Question", "name": "Wann gilt der ermäßigte Steuersatz von 7 %?", "acceptedAnswer": {"@type": "Answer", "text": "Der ermäßigte Satz von 7 % gilt unter anderem für die meisten Lebensmittel, Bücher und Zeitschriften, Übernachtungen in Hotels, den öffentlichen Nahverkehr und kulturelle Veranstaltungen. Seit dem 1. Januar 2026 gilt er auch wieder für Speisen in der Gastronomie, Getränke werden dort aber weiterhin mit 19 % besteuert."}}, {"@type": "Question", "name": "Ist Mehrwertsteuer dasselbe wie Umsatzsteuer?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Umsatzsteuer ist der offizielle Begriff im Gesetz, Mehrwertsteuer der umgangssprachliche. Gemeint ist dieselbe Steuer."}}]}</script>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../">Rechner<span>ei</span></a>
+    <nav class="main">
+      <a href="../stundensatz-rechner/">Stundensatz</a>
+      <a href="../rechnung-erstellen/">Rechnung</a>
+      <a href="../mehrwertsteuer-rechner/">MwSt</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="../">Startseite</a> › Mehrwertsteuer-Rechner</div>
+    <h1>Mehrwertsteuer-Rechner</h1>
+    <p class="lead">Rechne Netto in Brutto oder Brutto in Netto um. Das Ergebnis siehst du sofort, während du tippst.</p>
+    <div class="card tool" id="calc">
+  <div class="grid">
+    <div>
+      <label for="betrag">Betrag (€)</label>
+      <input id="betrag" inputmode="decimal" value="100">
+    </div>
+    <div>
+      <label>Der Betrag ist …</label>
+      <div class="radio-row">
+        <label><input type="radio" name="art" value="netto" checked> netto</label>
+        <label><input type="radio" name="art" value="brutto"> brutto</label>
+      </div>
+    </div>
+    <div>
+      <label>Steuersatz</label>
+      <div class="radio-row">
+        <label><input type="radio" name="satz" value="19" checked> 19 %</label>
+        <label><input type="radio" name="satz" value="7"> 7 %</label>
+        <label><input type="radio" name="satz" value="eigen"> eigener</label>
+      </div>
+    </div>
+    <div id="eigen-box" style="display:none">
+      <label for="eigen">Eigener Steuersatz (%)</label>
+      <input id="eigen" inputmode="decimal" value="20">
+    </div>
+  </div>
+  <div class="result" id="out" aria-live="polite"></div>
+</div>
+
+<section class="seo-content">
+  <h2>Formeln zur Mehrwertsteuer</h2>
+  <table class="data">
+    <tr><th>Du suchst</th><th>bei 19 %</th><th>bei 7 %</th></tr>
+    <tr><td>Brutto aus Netto</td><td>Netto × 1,19</td><td>Netto × 1,07</td></tr>
+    <tr><td>Netto aus Brutto</td><td>Brutto ÷ 1,19</td><td>Brutto ÷ 1,07</td></tr>
+    <tr><td>MwSt. aus Netto</td><td>Netto × 0,19</td><td>Netto × 0,07</td></tr>
+    <tr><td>MwSt. aus Brutto</td><td>Brutto ÷ 119 × 19</td><td>Brutto ÷ 107 × 7</td></tr>
+  </table>
+
+  <h2>Beispiele</h2>
+  <table class="data">
+    <tr><th>Netto</th><th>MwSt. 19 %</th><th>Brutto 19 %</th><th>MwSt. 7 %</th><th>Brutto 7 %</th></tr>
+    <tr><td>10,00 €</td><td>1,90 €</td><td>11,90 €</td><td>0,70 €</td><td>10,70 €</td></tr>
+    <tr><td>50,00 €</td><td>9,50 €</td><td>59,50 €</td><td>3,50 €</td><td>53,50 €</td></tr>
+    <tr><td>100,00 €</td><td>19,00 €</td><td>119,00 €</td><td>7,00 €</td><td>107,00 €</td></tr>
+    <tr><td>500,00 €</td><td>95,00 €</td><td>595,00 €</td><td>35,00 €</td><td>535,00 €</td></tr>
+    <tr><td>1.000,00 €</td><td>190,00 €</td><td>1.190,00 €</td><td>70,00 €</td><td>1.070,00 €</td></tr>
+  </table>
+
+  <h2>Mehrwertsteuer auf der Rechnung richtig ausweisen</h2>
+  <p>Auf einer Rechnung musst du den Nettobetrag, den Steuersatz, den Steuerbetrag und den Bruttobetrag getrennt angeben. Bei Positionen mit unterschiedlichen Steuersätzen wird die Steuer je Steuersatz ausgewiesen. Mit unserem <a href="../rechnung-erstellen/">kostenlosen Rechnungsgenerator</a> passiert das automatisch. Als Kleinunternehmer weist du keine Mehrwertsteuer aus; ob das für dich gilt, zeigt der <a href="../kleinunternehmer-rechner/">Kleinunternehmer-Check</a>.</p>
+</section>
+    <aside class="promo no-print">
+  <h2>Das Selbstständigen-Starterpaket für Excel &amp; Google Sheets</h2>
+  <p>Alles, was du für Rechnungen, Kalkulation und Steuerrücklagen brauchst, in einer Datei. Kein Abo und keine Anmeldung, die Datei gehört dir.</p>
+  <ul>
+    <li><strong>Rechnungsvorlage</strong> mit automatischer Summe, MwSt. und Kleinunternehmer-Option</li>
+    <li><strong>Einnahmen-Überschuss-Tabelle (EÜR)</strong> mit Monats- und Jahresübersicht</li>
+    <li><strong>Stundensatz-Kalkulator</strong> mit allen Kosten und realistischen Arbeitstagen</li>
+    <li><strong>Steuerrücklagen-Planer</strong>, damit dich die Nachzahlung nicht überrascht</li>
+    <li><strong>Kleinunternehmer-Ampel</strong>, die dich warnt, bevor du die Umsatzgrenze überschreitest</li>
+  </ul>
+  <p class="price">19 € <span class="hint" style="display:inline">einmalig, sofortiger Download</span></p>
+  <a class="btn" href="#produkt-bald-verfuegbar" rel="nofollow">Starterpaket ansehen →</a>
+</aside>
+
+    <section class="seo-content"><h2>Häufige Fragen</h2>
+<details><summary>Wie rechne ich Netto in Brutto um?</summary><p>Du multiplizierst den Nettobetrag mit 1,19 (bei 19 %) bzw. mit 1,07 (bei 7 %). Beispiel: 100 € netto × 1,19 = 119 € brutto.</p></details>
+<details><summary>Wie rechne ich Brutto in Netto um?</summary><p>Du teilst den Bruttobetrag durch 1,19 (bei 19 %) bzw. durch 1,07 (bei 7 %). Beispiel: 119 € brutto ÷ 1,19 = 100 € netto. Ein häufiger Fehler ist, einfach 19 % vom Bruttobetrag abzuziehen. Das ergibt 96,39 € und ist falsch.</p></details>
+<details><summary>Wie berechne ich nur die Mehrwertsteuer aus einem Bruttobetrag?</summary><p>Bei 19 % teilst du den Bruttobetrag durch 119 und multiplizierst mit 19. Bei 7 % teilst du durch 107 und multiplizierst mit 7. Aus 119 € brutto stecken also 19 € Mehrwertsteuer.</p></details>
+<details><summary>Wann gilt der ermäßigte Steuersatz von 7 %?</summary><p>Der ermäßigte Satz von 7 % gilt unter anderem für die meisten Lebensmittel, Bücher und Zeitschriften, Übernachtungen in Hotels, den öffentlichen Nahverkehr und kulturelle Veranstaltungen. Seit dem 1. Januar 2026 gilt er auch wieder für Speisen in der Gastronomie, Getränke werden dort aber weiterhin mit 19 % besteuert.</p></details>
+<details><summary>Ist Mehrwertsteuer dasselbe wie Umsatzsteuer?</summary><p>Ja. Umsatzsteuer ist der offizielle Begriff im Gesetz, Mehrwertsteuer der umgangssprachliche. Gemeint ist dieselbe Steuer.</p></details>
+</section>
+    <section class="seo-content"><h2>Weitere kostenlose Rechner</h2><ul class="tools-list"><li><a href="../rechnung-erstellen/"><div class="card"><strong>Rechnungsgenerator</strong><span>Rechnung online schreiben und als PDF speichern, mit allen Pflichtangaben und Kleinunternehmer-Option.</span></div></a></li><li><a href="../stundensatz-rechner/"><div class="card"><strong>Stundensatz-Rechner</strong><span>Wie viel musst du pro Stunde verlangen, damit am Ende genug übrig bleibt?</span></div></a></li><li><a href="../kleinunternehmer-rechner/"><div class="card"><strong>Kleinunternehmer-Check</strong><span>Gilt für dich die Kleinunternehmerregelung noch, und wie viel Luft hast du bis zur Grenze?</span></div></a></li><li><a href="../e-rechnung-pflicht-check/"><div class="card"><strong>E-Rechnung-Check</strong><span>Ab wann musst du E-Rechnungen verschicken? Deine persönliche Frist in 4 Fragen.</span></div></a></li></ul></section>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <p>
+      <a href="../impressum/">Impressum</a>
+      <a href="../datenschutz/">Datenschutz</a>
+    </p>
+    <p>© 2026 Rechnerei. Alle Rechner sind kostenlos und werden direkt in deinem Browser berechnet. Deine Eingaben werden nicht an uns oder Dritte übertragen. Die Ergebnisse sind unverbindliche Orientierungswerte und ersetzen keine Steuer- oder Rechtsberatung.</p>
+  </div>
+</footer>
+<script src="../assets/common.js"></script>
+<script src="../assets/mwst.js"></script>
+</body>
+</html>

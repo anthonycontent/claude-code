@@ -1,0 +1,76 @@
+<!--META
+{
+  "order": 30,
+  "tool": true,
+  "nav_title": "E-Rechnung-Check",
+  "teaser": "Ab wann musst du E-Rechnungen verschicken? Deine persönliche Frist in 4 Fragen.",
+  "title": "E-Rechnungspflicht 2027 & 2028: Ab wann gilt sie für dich? (Check)",
+  "description": "E-Rechnung-Check: Finde in 4 Fragen heraus, ab wann du E-Rechnungen (XRechnung, ZUGFeRD) verschicken musst. Mit Übergangsfristen 2027/2028, 800.000-€-Grenze und Ausnahmen für Kleinunternehmer.",
+  "h1": "E-Rechnungspflicht: Ab wann gilt sie für dich?",
+  "lead": "Seit 2025 müssen alle Unternehmen E-Rechnungen empfangen können. Wann du sie auch selbst verschicken musst, hängt von deinem Umsatz und deinen Kunden ab. Beantworte vier Fragen und du kennst deine Frist.",
+  "script": "erechnung.js",
+  "faq": [
+    ["Ab wann ist die E-Rechnung Pflicht?", "Empfangen können müssen alle Unternehmen E-Rechnungen schon seit dem 1. Januar 2025. Für das Ausstellen gibt es Übergangsfristen: Unternehmen mit mehr als 800.000 € Vorjahresumsatz müssen ab dem 1. Januar 2027 E-Rechnungen an andere Unternehmen schicken. Ab dem 1. Januar 2028 gilt die Pflicht für alle Unternehmen, die Leistungen an andere inländische Unternehmen abrechnen."],
+    ["Ist eine PDF-Rechnung eine E-Rechnung?", "Nein. Eine E-Rechnung ist eine Rechnung in einem strukturierten, maschinenlesbaren Format nach der europäischen Norm EN 16931, zum Beispiel XRechnung oder ZUGFeRD ab Version 2.0.1. Eine normale PDF-Datei ist steuerlich eine „sonstige Rechnung“ und nur noch während der Übergangsfristen erlaubt."],
+    ["Müssen Kleinunternehmer E-Rechnungen schreiben?", "Nein. Kleinunternehmer nach § 19 UStG sind von der Pflicht zum Ausstellen von E-Rechnungen ausgenommen. Sie müssen E-Rechnungen aber empfangen können, wenn Lieferanten welche schicken."],
+    ["Gilt die E-Rechnungspflicht auch für Privatkunden?", "Nein. Die Pflicht betrifft nur Rechnungen zwischen inländischen Unternehmen (B2B). Rechnungen an Privatpersonen darfst du weiterhin auf Papier oder als PDF schicken."],
+    ["Was reicht zum Empfangen einer E-Rechnung?", "Ein E-Mail-Postfach reicht aus, um E-Rechnungen zu empfangen. Du musst sie aber auch lesen und aufbewahren können. Für XRechnungen gibt es kostenlose Anzeigeprogramme; viele Buchhaltungsprogramme können beide Formate bereits verarbeiten. Die Originaldatei musst du acht Jahre lang unverändert aufbewahren."],
+    ["Gibt es Ausnahmen von der E-Rechnungspflicht?", "Ja. Ausgenommen sind Kleinbetragsrechnungen bis 250 € (brutto), Fahrausweise, Rechnungen an Privatpersonen und Rechnungen von Kleinunternehmern. Auch steuerfreie Leistungen nach bestimmten Vorschriften des § 4 UStG, etwa ärztliche Heilbehandlungen, sind ausgenommen."]
+  ]
+}
+META-->
+<div class="card tool" id="calc">
+  <div class="grid">
+    <div>
+      <label>1. Wer sind deine Kunden?</label>
+      <div class="radio-row">
+        <label><input type="radio" name="kunden" value="b2b" checked> (auch) Unternehmen</label>
+        <label><input type="radio" name="kunden" value="b2c"> nur Privatpersonen</label>
+      </div>
+    </div>
+    <div>
+      <label>2. Bist du Kleinunternehmer (§ 19 UStG)?</label>
+      <div class="radio-row">
+        <label><input type="radio" name="ku" value="nein" checked> Nein</label>
+        <label><input type="radio" name="ku" value="ja"> Ja</label>
+      </div>
+    </div>
+    <div>
+      <label>3. Wie hoch ist dein Gesamtumsatz 2026 (voraussichtlich)?</label>
+      <div class="radio-row">
+        <label><input type="radio" name="umsatz" value="klein" checked> bis 800.000 €</label>
+        <label><input type="radio" name="umsatz" value="gross"> über 800.000 €</label>
+      </div>
+    </div>
+    <div>
+      <label>4. Wie hoch sind deine Rechnungen meistens?</label>
+      <div class="radio-row">
+        <label><input type="radio" name="betrag" value="gross" checked> über 250 €</label>
+        <label><input type="radio" name="betrag" value="klein"> immer bis 250 €</label>
+      </div>
+    </div>
+  </div>
+  <div class="result" id="out" aria-live="polite"></div>
+</div>
+
+<section class="seo-content">
+  <h2>Der Zeitplan der E-Rechnungspflicht</h2>
+  <table class="data">
+    <tr><th>Ab</th><th>Was gilt</th></tr>
+    <tr><td>1. Januar 2025</td><td>Alle Unternehmen müssen E-Rechnungen empfangen können. Ausstellen dürfen sie noch Papier- und PDF-Rechnungen.</td></tr>
+    <tr><td>1. Januar 2027</td><td>Unternehmen mit mehr als 800.000 € Vorjahresumsatz müssen E-Rechnungen an andere Unternehmen schicken. Kleinere dürfen 2027 noch Papier und (mit Zustimmung) PDF nutzen.</td></tr>
+    <tr><td>1. Januar 2028</td><td>Alle Unternehmen müssen im inländischen B2B-Geschäft E-Rechnungen ausstellen. Ausnahmen: Kleinunternehmer, Kleinbetragsrechnungen bis 250 €, Fahrausweise.</td></tr>
+  </table>
+
+  <h2>XRechnung oder ZUGFeRD: Welches Format brauchst du?</h2>
+  <p><strong>XRechnung</strong> ist eine reine XML-Datei. Sie ist für Maschinen gemacht und ohne Software für Menschen kaum lesbar. Öffentliche Auftraggeber verlangen sie häufig.</p>
+  <p><strong>ZUGFeRD</strong> (ab Version 2.0.1, Profil „EN 16931“ oder höher) ist eine PDF-Datei, in der die XML-Daten eingebettet sind. Dein Kunde kann sie wie gewohnt ansehen, seine Buchhaltung liest die Daten automatisch aus. Für kleine Betriebe ist ZUGFeRD meist die bequemste Wahl.</p>
+
+  <h2>Was du jetzt tun solltest</h2>
+  <ol>
+    <li>Prüfe, ob deine Rechnungssoftware XRechnung oder ZUGFeRD erzeugen kann.</li>
+    <li>Richte eine eigene E-Mail-Adresse für eingehende Rechnungen ein, zum Beispiel rechnung@deinefirma.de.</li>
+    <li>Kläre mit deinem Steuerberater, wie E-Rechnungen archiviert werden (8 Jahre, unveränderbar).</li>
+    <li>Frag deine wichtigsten Geschäftskunden, welches Format sie bevorzugen.</li>
+  </ol>
+</section>

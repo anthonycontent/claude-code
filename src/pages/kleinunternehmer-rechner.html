@@ -1,0 +1,62 @@
+<!--META
+{
+  "order": 20,
+  "tool": true,
+  "nav_title": "Kleinunternehmer-Check",
+  "teaser": "Gilt für dich die Kleinunternehmerregelung noch, und wie viel Luft hast du bis zur Grenze?",
+  "title": "Kleinunternehmerregelung 2026 & 2027 – Rechner für die Umsatzgrenze",
+  "description": "Kleinunternehmer-Rechner: Prüfe in 30 Sekunden, ob du 2026 und 2027 noch unter die Kleinunternehmerregelung nach § 19 UStG fällst. Mit den Grenzen 25.000 € und 100.000 €.",
+  "h1": "Kleinunternehmer-Check: Bist du noch unter der Grenze?",
+  "lead": "Seit 2025 gelten neue Umsatzgrenzen: 25.000 € im Vorjahr und 100.000 € im laufenden Jahr. Gib deine Umsätze ein, und der Rechner zeigt dir, ob du Kleinunternehmer bleibst und wie viel Luft du noch hast.",
+  "script": "kleinunternehmer.js",
+  "faq": [
+    ["Wie hoch ist die Kleinunternehmergrenze 2026?", "Du bist 2026 Kleinunternehmer, wenn dein Gesamtumsatz 2025 nicht über 25.000 € lag und dein Umsatz 2026 die Grenze von 100.000 € nicht überschreitet. Diese Grenzen gelten seit dem 1. Januar 2025 unverändert."],
+    ["Was passiert, wenn ich mitten im Jahr über 100.000 € komme?", "Seit 2025 endet die Kleinunternehmerregelung sofort mit dem Umsatz, durch den die Grenze von 100.000 € überschritten wird. Ab dieser Rechnung musst du Umsatzsteuer ausweisen. Früher galt die Regelung bis zum Jahresende weiter, das ist vorbei."],
+    ["Welche Grenze gilt im Gründungsjahr?", "Im Jahr der Gründung darfst du höchstens 25.000 € Umsatz machen. Der Umsatz wird dabei nicht auf ein volles Jahr hochgerechnet. Überschreitest du die 25.000 € im Gründungsjahr, endet die Regelung mit dem Umsatz, der die Grenze überschreitet."],
+    ["Ich habe 2026 mehr als 25.000 € Umsatz. Was heißt das für 2027?", "Dann bist du 2027 kein Kleinunternehmer mehr, auch wenn dein Umsatz 2027 wieder niedrig ist. Entscheidend für das Folgejahr ist, dass der Vorjahresumsatz 25.000 € nicht überschritten hat. Du musst ab dem 1. Januar 2027 Umsatzsteuer auf deine Rechnungen schreiben und Umsatzsteuer-Voranmeldungen abgeben."],
+    ["Zählt der Umsatz brutto oder netto?", "Als Kleinunternehmer stellst du keine Umsatzsteuer in Rechnung. Maßgeblich ist daher einfach die Summe deiner Einnahmen aus steuerbaren Umsätzen. Der Verkauf von Anlagevermögen, zum Beispiel deines alten Firmenwagens, zählt nicht mit. Wenn du im Vorjahr noch regelbesteuert warst, zählen die Umsätze ohne Umsatzsteuer."],
+    ["Lohnt es sich, freiwillig auf die Kleinunternehmerregelung zu verzichten?", "Das kann sich lohnen, wenn du vor allem für Unternehmen arbeitest und hohe Anschaffungen hast. Dann bekommst du die Vorsteuer aus deinen Einkäufen zurück, und deine Geschäftskunden stört die Umsatzsteuer nicht, weil sie sie selbst erstattet bekommen. Bei Privatkunden ist die Kleinunternehmerregelung meist günstiger. An den Verzicht bist du fünf Jahre gebunden."]
+  ]
+}
+META-->
+<div class="card tool" id="calc">
+  <div class="grid">
+    <div>
+      <label for="jahr">Für welches Jahr prüfen?</label>
+      <select id="jahr"></select>
+    </div>
+    <div>
+      <label>Hast du in diesem Jahr gegründet?</label>
+      <div class="radio-row">
+        <label><input type="radio" name="gruendung" value="nein" checked> Nein</label>
+        <label><input type="radio" name="gruendung" value="ja"> Ja</label>
+      </div>
+    </div>
+    <div id="vorjahr-box">
+      <label for="vorjahr">Umsatz im Vorjahr (€)</label>
+      <input id="vorjahr" inputmode="decimal" value="18000">
+    </div>
+    <div>
+      <label for="aktuell">Umsatz im geprüften Jahr (€)<span class="hint">Bisher plus erwartet bis Jahresende</span></label>
+      <input id="aktuell" inputmode="decimal" value="22000">
+    </div>
+  </div>
+  <div class="result" id="out" aria-live="polite"></div>
+</div>
+
+<section class="seo-content">
+  <h2>Die Kleinunternehmerregelung seit 2025 im Überblick</h2>
+  <table class="data">
+    <tr><th></th><th>bis 2024</th><th>seit 2025</th></tr>
+    <tr><td>Grenze Vorjahr</td><td>22.000 €</td><td>25.000 €</td></tr>
+    <tr><td>Grenze laufendes Jahr</td><td>50.000 € (Prognose)</td><td>100.000 € (tatsächlich)</td></tr>
+    <tr><td>Überschreiten im laufenden Jahr</td><td>Regelung gilt bis Jahresende weiter</td><td>Regelung endet sofort</td></tr>
+    <tr><td>Gründungsjahr</td><td>22.000 € (hochgerechnet)</td><td>25.000 € (nicht hochgerechnet)</td></tr>
+  </table>
+
+  <h2>Was du als Kleinunternehmer auf die Rechnung schreiben musst</h2>
+  <p>Als Kleinunternehmer darfst du keine Umsatzsteuer ausweisen. Auf jede Rechnung gehört stattdessen ein Hinweis wie: <em>„Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.“</em> Weist du trotzdem Umsatzsteuer aus, schuldest du sie dem Finanzamt. Mit unserem <a href="../rechnung-erstellen/">kostenlosen Rechnungsgenerator</a> wird der Hinweis automatisch eingefügt.</p>
+
+  <h2>Kleinunternehmer und E-Rechnung</h2>
+  <p>Kleinunternehmer müssen keine E-Rechnungen ausstellen. Empfangen können musst du sie aber trotzdem, wenn dir andere Unternehmen welche schicken. Ein normales E-Mail-Postfach reicht dafür. Ob die E-Rechnungspflicht für dich gilt, prüfst du mit dem <a href="../e-rechnung-pflicht-check/">E-Rechnung-Check</a>.</p>
+</section>

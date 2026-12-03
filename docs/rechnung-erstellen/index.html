@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rechnung erstellen kostenlos – Rechnungsgenerator ohne Anmeldung (PDF)</title>
+<meta name="description" content="Kostenloser Rechnungsgenerator: Rechnung online schreiben und als PDF speichern. Mit allen Pflichtangaben nach § 14 UStG, MwSt. 19 % / 7 % und Kleinunternehmer-Hinweis nach § 19 UStG. Ohne Anmeldung.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://anthonycontent.github.io/claude-code/rechnung-erstellen/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rechnung erstellen kostenlos – Rechnungsgenerator ohne Anmeldung (PDF)">
+<meta property="og:description" content="Kostenloser Rechnungsgenerator: Rechnung online schreiben und als PDF speichern. Mit allen Pflichtangaben nach § 14 UStG, MwSt. 19 % / 7 % und Kleinunternehmer-Hinweis nach § 19 UStG. Ohne Anmeldung.">
+<meta property="og:url" content="https://anthonycontent.github.io/claude-code/rechnung-erstellen/">
+<meta property="og:locale" content="de_DE">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231f6f4a'/><text x='50' y='70' font-size='60' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'>R</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Welche Pflichtangaben muss eine Rechnung enthalten?", "acceptedAnswer": {"@type": "Answer", "text": "Nach § 14 UStG gehören auf jede Rechnung über 250 €: vollständiger Name und Anschrift von dir und deinem Kunden, deine Steuernummer oder Umsatzsteuer-Identifikationsnummer, das Rechnungsdatum, eine fortlaufende Rechnungsnummer, Menge und Art der Leistung, der Zeitpunkt der Leistung, der Nettobetrag, der Steuersatz und der Steuerbetrag (oder ein Hinweis auf die Steuerbefreiung) sowie der Bruttobetrag."}}, {"@type": "Question", "name": "Wie schreibe ich als Kleinunternehmer eine Rechnung?", "acceptedAnswer": {"@type": "Answer", "text": "Du schreibst keine Umsatzsteuer auf die Rechnung und fügst stattdessen einen Hinweis wie „Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.“ ein. Alle anderen Pflichtangaben bleiben gleich. Im Generator setzt du dafür einfach den Haken bei „Ich bin Kleinunternehmer“."}}, {"@type": "Question", "name": "Wie vergebe ich Rechnungsnummern richtig?", "acceptedAnswer": {"@type": "Answer", "text": "Die Rechnungsnummer muss einmalig sein und fortlaufend vergeben werden. Sie muss aber nicht lückenlos bei 1 beginnen. Bewährt hat sich ein Schema aus Jahr und laufender Nummer, zum Beispiel 2026-001, 2026-002 und so weiter."}}, {"@type": "Question", "name": "Ist eine Rechnung aus diesem Generator eine E-Rechnung?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Der Generator erzeugt eine PDF-Rechnung. Rechnungen an Privatkunden darfst du dauerhaft als PDF schicken. Für Rechnungen an andere Unternehmen ist eine PDF während der Übergangsfrist noch erlaubt, je nach Umsatz bis Ende 2026 bzw. 2027. Kleinunternehmer sind dauerhaft ausgenommen. Deine persönliche Frist zeigt dir der E-Rechnung-Check."}}, {"@type": "Question", "name": "Werden meine Daten gespeichert?", "acceptedAnswer": {"@type": "Answer", "text": "Nur wenn du auf „Absenderdaten merken“ klickst, und dann nur in deinem eigenen Browser (localStorage). Es wird nichts an einen Server übertragen. Mit „Gespeicherte Daten löschen“ entfernst du alles wieder."}}, {"@type": "Question", "name": "Wie speichere ich die Rechnung als PDF?", "acceptedAnswer": {"@type": "Answer", "text": "Klick auf „Als PDF speichern“. Es öffnet sich der Druckdialog deines Browsers. Wähle dort als Drucker „Als PDF speichern“ bzw. „Microsoft Print to PDF“. Auf dem Handy findest du die Option im Teilen- oder Druckmenü."}}]}</script>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../">Rechner<span>ei</span></a>
+    <nav class="main">
+      <a href="../stundensatz-rechner/">Stundensatz</a>
+      <a href="../rechnung-erstellen/">Rechnung</a>
+      <a href="../mehrwertsteuer-rechner/">MwSt</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="../">Startseite</a> › Rechnungsgenerator</div>
+    <h1>Rechnung erstellen: kostenlos und ohne Anmeldung</h1>
+    <p class="lead">Füll die Felder aus, die Vorschau aktualisiert sich sofort. Mit „Als PDF speichern“ bekommst du eine fertige Rechnung mit allen Pflichtangaben. Deine Daten verlassen deinen Browser nicht.</p>
+    <div class="card tool no-print" id="calc">
+  <h2 style="margin-top:0">Deine Daten (Absender)</h2>
+  <div class="grid">
+    <div><label for="s_name">Name / Firma</label><input id="s_name" data-save placeholder="Max Mustermann Malerbetrieb"></div>
+    <div><label for="s_street">Straße und Hausnummer</label><input id="s_street" data-save placeholder="Musterstraße 1"></div>
+    <div><label for="s_city">PLZ und Ort</label><input id="s_city" data-save placeholder="12345 Musterstadt"></div>
+    <div><label for="s_tax">Steuernummer oder USt-IdNr.</label><input id="s_tax" data-save placeholder="12/345/67890"></div>
+    <div><label for="s_contact">Telefon / E-Mail</label><input id="s_contact" data-save placeholder="info@beispiel.de"></div>
+    <div><label for="s_iban">IBAN</label><input id="s_iban" data-save placeholder="DE00 0000 0000 0000 0000 00"></div>
+    <div><label for="s_bank">Bank</label><input id="s_bank" data-save placeholder="Musterbank"></div>
+    <div>
+      <label>Umsatzsteuer</label>
+      <div class="radio-row"><label><input type="checkbox" id="ku" data-save style="width:auto"> Ich bin Kleinunternehmer (§ 19 UStG)</label></div>
+    </div>
+  </div>
+
+  <h2>Kunde (Empfänger)</h2>
+  <div class="grid">
+    <div><label for="r_name">Name / Firma</label><input id="r_name" placeholder="Erika Musterfrau"></div>
+    <div><label for="r_street">Straße und Hausnummer</label><input id="r_street" placeholder="Beispielweg 5"></div>
+    <div><label for="r_city">PLZ und Ort</label><input id="r_city" placeholder="54321 Beispielstadt"></div>
+  </div>
+
+  <h2>Rechnungsdaten</h2>
+  <div class="grid">
+    <div><label for="nr">Rechnungsnummer</label><input id="nr" placeholder="2026-001"></div>
+    <div><label for="datum">Rechnungsdatum</label><input id="datum" type="date"></div>
+    <div><label for="leistung">Leistungsdatum oder -zeitraum</label><input id="leistung" placeholder="z. B. 01.–05.12.2026"></div>
+    <div><label for="ziel">Zahlungsziel (Tage)</label><input id="ziel" inputmode="numeric" value="14"></div>
+  </div>
+
+  <h2>Positionen</h2>
+  <div style="overflow-x:auto">
+    <table class="items-table">
+      <thead><tr><th style="min-width:200px">Beschreibung</th><th>Menge</th><th>Einheit</th><th>Einzelpreis netto (€)</th><th class="vat-col">MwSt.</th><th></th></tr></thead>
+      <tbody id="items"></tbody>
+    </table>
+  </div>
+  <div class="actions">
+    <button type="button" class="secondary" id="add">+ Position hinzufügen</button>
+  </div>
+
+  <label for="notiz" style="margin-top:16px">Zusätzlicher Text (optional)</label>
+  <textarea id="notiz" rows="2" placeholder="Vielen Dank für Ihren Auftrag!"></textarea>
+
+  <div class="actions">
+    <button type="button" id="print">Als PDF speichern</button>
+    <button type="button" class="secondary" id="save">Absenderdaten merken</button>
+    <button type="button" class="secondary" id="clear">Gespeicherte Daten löschen</button>
+  </div>
+  <p class="hint" id="msg" aria-live="polite"></p>
+</div>
+
+<div id="invoice-preview">
+  <h2>Vorschau</h2>
+  <div class="invoice" id="invoice"></div>
+</div>
+
+<section class="seo-content">
+  <h2>Rechnung schreiben in 3 Schritten</h2>
+  <ol>
+    <li><strong>Absender und Kunde eintragen.</strong> Deine eigenen Daten kannst du mit „Absenderdaten merken“ in deinem Browser speichern, dann musst du sie nur einmal eingeben.</li>
+    <li><strong>Positionen erfassen.</strong> Für jede Leistung eine Zeile mit Beschreibung, Menge, Einheit und Nettopreis. Summen und Mehrwertsteuer rechnet der Generator automatisch.</li>
+    <li><strong>Als PDF speichern und verschicken.</strong> Der Druckdialog deines Browsers erzeugt eine saubere PDF-Datei, die du per E-Mail verschicken kannst.</li>
+  </ol>
+
+  <h2>Pflichtangaben auf einen Blick</h2>
+  <table class="data">
+    <tr><th>Angabe</th><th>Im Generator</th></tr>
+    <tr><td>Name und Anschrift von Absender und Empfänger</td><td>✓</td></tr>
+    <tr><td>Steuernummer oder USt-IdNr.</td><td>✓</td></tr>
+    <tr><td>Rechnungsdatum und fortlaufende Rechnungsnummer</td><td>✓</td></tr>
+    <tr><td>Menge und Art der Leistung</td><td>✓</td></tr>
+    <tr><td>Leistungszeitpunkt bzw. -zeitraum</td><td>✓</td></tr>
+    <tr><td>Nettobetrag, Steuersatz, Steuerbetrag, Bruttobetrag</td><td>✓ automatisch</td></tr>
+    <tr><td>Hinweis auf Kleinunternehmerregelung</td><td>✓ automatisch</td></tr>
+  </table>
+
+  <h2>Rechnungen regelmäßig schreiben?</h2>
+  <p>Wenn du jeden Monat mehrere Rechnungen schreibst, lohnt sich eine Vorlage, die automatisch Nummern vergibt, offene Rechnungen anzeigt und deine Einnahmen gleich in die Einnahmen-Überschuss-Rechnung überträgt. Genau das ist im Starterpaket unten enthalten.</p>
+</section>
+    <aside class="promo no-print">
+  <h2>Das Selbstständigen-Starterpaket für Excel &amp; Google Sheets</h2>
+  <p>Alles, was du für Rechnungen, Kalkulation und Steuerrücklagen brauchst, in einer Datei. Kein Abo und keine Anmeldung, die Datei gehört dir.</p>
+  <ul>
+    <li><strong>Rechnungsvorlage</strong> mit automatischer Summe, MwSt. und Kleinunternehmer-Option</li>
+    <li><strong>Einnahmen-Überschuss-Tabelle (EÜR)</strong> mit Monats- und Jahresübersicht</li>
+    <li><strong>Stundensatz-Kalkulator</strong> mit allen Kosten und realistischen Arbeitstagen</li>
+    <li><strong>Steuerrücklagen-Planer</strong>, damit dich die Nachzahlung nicht überrascht</li>
+    <li><strong>Kleinunternehmer-Ampel</strong>, die dich warnt, bevor du die Umsatzgrenze überschreitest</li>
+  </ul>
+  <p class="price">19 € <span class="hint" style="display:inline">einmalig, sofortiger Download</span></p>
+  <a class="btn" href="#produkt-bald-verfuegbar" rel="nofollow">Starterpaket ansehen →</a>
+</aside>
+
+    <section class="seo-content"><h2>Häufige Fragen</h2>
+<details><summary>Welche Pflichtangaben muss eine Rechnung enthalten?</summary><p>Nach § 14 UStG gehören auf jede Rechnung über 250 €: vollständiger Name und Anschrift von dir und deinem Kunden, deine Steuernummer oder Umsatzsteuer-Identifikationsnummer, das Rechnungsdatum, eine fortlaufende Rechnungsnummer, Menge und Art der Leistung, der Zeitpunkt der Leistung, der Nettobetrag, der Steuersatz und der Steuerbetrag (oder ein Hinweis auf die Steuerbefreiung) sowie der Bruttobetrag.</p></details>
+<details><summary>Wie schreibe ich als Kleinunternehmer eine Rechnung?</summary><p>Du schreibst keine Umsatzsteuer auf die Rechnung und fügst stattdessen einen Hinweis wie „Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.“ ein. Alle anderen Pflichtangaben bleiben gleich. Im Generator setzt du dafür einfach den Haken bei „Ich bin Kleinunternehmer“.</p></details>
+<details><summary>Wie vergebe ich Rechnungsnummern richtig?</summary><p>Die Rechnungsnummer muss einmalig sein und fortlaufend vergeben werden. Sie muss aber nicht lückenlos bei 1 beginnen. Bewährt hat sich ein Schema aus Jahr und laufender Nummer, zum Beispiel 2026-001, 2026-002 und so weiter.</p></details>
+<details><summary>Ist eine Rechnung aus diesem Generator eine E-Rechnung?</summary><p>Nein. Der Generator erzeugt eine PDF-Rechnung. Rechnungen an Privatkunden darfst du dauerhaft als PDF schicken. Für Rechnungen an andere Unternehmen ist eine PDF während der Übergangsfrist noch erlaubt, je nach Umsatz bis Ende 2026 bzw. 2027. Kleinunternehmer sind dauerhaft ausgenommen. Deine persönliche Frist zeigt dir der <a href="../e-rechnung-pflicht-check/">E-Rechnung-Check</a>.</p></details>
+<details><summary>Werden meine Daten gespeichert?</summary><p>Nur wenn du auf „Absenderdaten merken“ klickst, und dann nur in deinem eigenen Browser (localStorage). Es wird nichts an einen Server übertragen. Mit „Gespeicherte Daten löschen“ entfernst du alles wieder.</p></details>
+<details><summary>Wie speichere ich die Rechnung als PDF?</summary><p>Klick auf „Als PDF speichern“. Es öffnet sich der Druckdialog deines Browsers. Wähle dort als Drucker „Als PDF speichern“ bzw. „Microsoft Print to PDF“. Auf dem Handy findest du die Option im Teilen- oder Druckmenü.</p></details>
+</section>
+    <section class="seo-content"><h2>Weitere kostenlose Rechner</h2><ul class="tools-list"><li><a href="../stundensatz-rechner/"><div class="card"><strong>Stundensatz-Rechner</strong><span>Wie viel musst du pro Stunde verlangen, damit am Ende genug übrig bleibt?</span></div></a></li><li><a href="../kleinunternehmer-rechner/"><div class="card"><strong>Kleinunternehmer-Check</strong><span>Gilt für dich die Kleinunternehmerregelung noch, und wie viel Luft hast du bis zur Grenze?</span></div></a></li><li><a href="../e-rechnung-pflicht-check/"><div class="card"><strong>E-Rechnung-Check</strong><span>Ab wann musst du E-Rechnungen verschicken? Deine persönliche Frist in 4 Fragen.</span></div></a></li><li><a href="../mehrwertsteuer-rechner/"><div class="card"><strong>Mehrwertsteuer-Rechner</strong><span>Netto in Brutto und Brutto in Netto umrechnen, mit 19 % oder 7 %.</span></div></a></li></ul></section>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <p>
+      <a href="../impressum/">Impressum</a>
+      <a href="../datenschutz/">Datenschutz</a>
+    </p>
+    <p>© 2026 Rechnerei. Alle Rechner sind kostenlos und werden direkt in deinem Browser berechnet. Deine Eingaben werden nicht an uns oder Dritte übertragen. Die Ergebnisse sind unverbindliche Orientierungswerte und ersetzen keine Steuer- oder Rechtsberatung.</p>
+  </div>
+</footer>
+<script src="../assets/common.js"></script>
+<script src="../assets/rechnung.js"></script>
+</body>
+</html>

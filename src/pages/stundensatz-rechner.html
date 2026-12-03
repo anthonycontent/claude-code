@@ -1,0 +1,85 @@
+<!--META
+{
+  "order": 10,
+  "tool": true,
+  "nav_title": "Stundensatz-Rechner",
+  "teaser": "Wie viel musst du pro Stunde verlangen, damit am Ende genug übrig bleibt?",
+  "title": "Stundensatz berechnen für Selbstständige – kostenloser Rechner 2026",
+  "description": "Stundensatz-Rechner für Selbstständige und Freelancer: Berechne aus Wunschnetto, Kosten, Versicherungen und Urlaub deinen Mindest-Stundensatz und Tagessatz. Kostenlos, ohne Anmeldung.",
+  "h1": "Stundensatz-Rechner für Selbstständige",
+  "lead": "Gib ein, wie viel du privat zum Leben brauchst. Der Rechner zeigt dir, welchen Stundensatz du verlangen musst, damit nach Kosten, Versicherungen und Steuern genug übrig bleibt.",
+  "script": "stundensatz.js",
+  "faq": [
+    ["Wie berechne ich meinen Stundensatz als Selbstständiger?", "Du rechnest rückwärts: Zuerst legst du fest, wie viel du privat netto zum Leben brauchst. Darauf kommen Kranken- und Rentenversicherung, Einkommensteuer und deine Betriebskosten. Die Summe teilst du durch die Stunden, die du im Jahr tatsächlich abrechnen kannst. Das sind deutlich weniger als die Stunden, die du arbeitest."],
+    ["Warum ist mein Stundensatz so viel höher als mein früherer Stundenlohn?", "Als Angestellter zahlt dein Arbeitgeber rund die Hälfte der Sozialversicherung, Urlaub, Krankheitstage und Arbeitsmittel. Als Selbstständiger musst du all das selbst finanzieren. Außerdem kannst du nicht jede Arbeitsstunde abrechnen, denn Akquise, Buchhaltung und Angebote schreiben bezahlt dir niemand. Ein Stundensatz von etwa dem Doppelten bis Dreifachen deines früheren Bruttostundenlohns ist deshalb normal."],
+    ["Wie viele Stunden kann ich realistisch abrechnen?", "Die meisten Selbstständigen können nur 50 bis 70 Prozent ihrer Arbeitszeit abrechnen. Der Rest geht für Kundengewinnung, Verwaltung, Weiterbildung und Leerlauf zwischen Aufträgen drauf. Wer neu startet, sollte eher mit 50 Prozent rechnen."],
+    ["Welchen Steuersatz soll ich eintragen?", "Der Rechner nutzt einen vereinfachten Durchschnittssteuersatz auf deinen Gewinn. Bei einem Gewinn von 40.000 bis 60.000 Euro liegt die durchschnittliche Belastung durch Einkommensteuer und Solidaritätszuschlag für Alleinstehende grob bei 15 bis 25 Prozent. 25 Prozent ist eine vorsichtige Annahme, die einen Puffer lässt. Gewerbesteuer fällt für Einzelunternehmer meist erst bei höheren Gewinnen an und wird größtenteils auf die Einkommensteuer angerechnet."],
+    ["Ist der Stundensatz netto oder brutto?", "Das Ergebnis ist ein Netto-Stundensatz, also ohne Umsatzsteuer. Wenn du nicht Kleinunternehmer bist, schlägst du auf deine Rechnung noch 19 Prozent Umsatzsteuer auf und führst sie ans Finanzamt ab. Der Rechner zeigt dir beide Werte an."]
+  ]
+}
+META-->
+<div class="card tool" id="calc">
+  <div class="grid">
+    <div>
+      <label for="netto">Wunsch-Netto pro Monat (€)<span class="hint">Was du privat zum Leben ausgeben willst</span></label>
+      <input id="netto" inputmode="decimal" value="3000">
+    </div>
+    <div>
+      <label for="kosten">Betriebskosten pro Monat (€)<span class="hint">Software, Büro, Auto, Telefon, Werkzeug …</span></label>
+      <input id="kosten" inputmode="decimal" value="400">
+    </div>
+    <div>
+      <label for="vers">Kranken- &amp; Rentenversicherung pro Monat (€)<span class="hint">Freiwillig gesetzlich ab ca. 250 €, oft mehr</span></label>
+      <input id="vers" inputmode="decimal" value="750">
+    </div>
+    <div>
+      <label for="steuer">Steuersatz auf den Gewinn (%)<span class="hint">Vorsichtige Schätzung, siehe FAQ</span></label>
+      <input id="steuer" inputmode="decimal" value="25">
+    </div>
+    <div>
+      <label for="urlaub">Urlaubstage pro Jahr</label>
+      <input id="urlaub" inputmode="numeric" value="25">
+    </div>
+    <div>
+      <label for="krank">Krankheitstage pro Jahr<span class="hint">Durchschnitt in Deutschland: ca. 10–15</span></label>
+      <input id="krank" inputmode="numeric" value="10">
+    </div>
+    <div>
+      <label for="feiertage">Feiertage (an Werktagen)</label>
+      <input id="feiertage" inputmode="numeric" value="10">
+    </div>
+    <div>
+      <label for="stunden">Arbeitsstunden pro Tag</label>
+      <input id="stunden" inputmode="decimal" value="8">
+    </div>
+    <div>
+      <label for="quote">Davon abrechenbar (%)<span class="hint">Rest: Akquise, Buchhaltung, Leerlauf</span></label>
+      <input id="quote" inputmode="decimal" value="65">
+    </div>
+  </div>
+
+  <div class="result" id="out" aria-live="polite"></div>
+</div>
+
+<section class="seo-content">
+  <h2>So rechnet der Stundensatz-Rechner</h2>
+  <p>Der Rechner geht rückwärts vor, genau so, wie du es auch auf einem Blatt Papier machen würdest:</p>
+  <ol>
+    <li><strong>Privater Bedarf:</strong> Dein Wunsch-Netto mal 12 ergibt, was dir im Jahr zum Leben bleiben soll.</li>
+    <li><strong>Steuern und Versicherungen:</strong> Darauf kommen Kranken- und Rentenversicherung sowie die Einkommensteuer auf deinen Gewinn. Daraus ergibt sich der Gewinn, den du vor Steuern brauchst.</li>
+    <li><strong>Betriebskosten:</strong> Alles, was dein Geschäft kostet, muss zusätzlich über den Umsatz hereinkommen.</li>
+    <li><strong>Abrechenbare Stunden:</strong> Von 260 Werktagen im Jahr gehen Urlaub, Krankheit und Feiertage ab. Von den übrigen Arbeitsstunden ist nur der abrechenbare Anteil bezahlte Zeit.</li>
+    <li><strong>Stundensatz:</strong> Benötigter Umsatz geteilt durch abrechenbare Stunden.</li>
+  </ol>
+
+  <h2>Beispiel: So viel muss ein Freelancer verlangen</h2>
+  <p>Mit den voreingestellten Werten (3.000 € Wunsch-Netto, 400 € Kosten, 750 € Versicherungen, 25 % Steuern) braucht man rund 62.000 € Umsatz im Jahr. Bei 215 Arbeitstagen und 65 % abrechenbarer Zeit sind das rund 1.120 bezahlte Stunden, also ein Stundensatz von gut 55 € netto. Viele Gründer starten mit 35 oder 40 € und merken erst nach dem ersten Steuerbescheid, dass das nicht reicht.</p>
+
+  <h2>Typische Fehler bei der Preiskalkulation</h2>
+  <ul>
+    <li><strong>Mit 40 Stunden pro Woche rechnen.</strong> Abrechenbar sind meist nur 25 bis 30 davon.</li>
+    <li><strong>Die Krankenversicherung vergessen.</strong> Als Selbstständiger zahlst du den vollen Beitrag allein, inklusive des früheren Arbeitgeberanteils.</li>
+    <li><strong>Keine Rücklage für Steuern bilden.</strong> Die Einkommensteuer wird oft erst ein bis zwei Jahre später fällig, dann aber zusammen mit Vorauszahlungen.</li>
+    <li><strong>Sich am Stundenlohn von Angestellten orientieren.</strong> Ein Angestellter mit 25 € brutto pro Stunde kostet seinen Arbeitgeber über 30 € und hat bezahlten Urlaub.</li>
+  </ul>
+</section>

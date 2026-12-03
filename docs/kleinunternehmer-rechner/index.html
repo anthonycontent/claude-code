@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kleinunternehmerregelung 2026 &amp; 2027 – Rechner für die Umsatzgrenze</title>
+<meta name="description" content="Kleinunternehmer-Rechner: Prüfe in 30 Sekunden, ob du 2026 und 2027 noch unter die Kleinunternehmerregelung nach § 19 UStG fällst. Mit den Grenzen 25.000 € und 100.000 €.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://anthonycontent.github.io/claude-code/kleinunternehmer-rechner/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kleinunternehmerregelung 2026 &amp; 2027 – Rechner für die Umsatzgrenze">
+<meta property="og:description" content="Kleinunternehmer-Rechner: Prüfe in 30 Sekunden, ob du 2026 und 2027 noch unter die Kleinunternehmerregelung nach § 19 UStG fällst. Mit den Grenzen 25.000 € und 100.000 €.">
+<meta property="og:url" content="https://anthonycontent.github.io/claude-code/kleinunternehmer-rechner/">
+<meta property="og:locale" content="de_DE">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231f6f4a'/><text x='50' y='70' font-size='60' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'>R</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie hoch ist die Kleinunternehmergrenze 2026?", "acceptedAnswer": {"@type": "Answer", "text": "Du bist 2026 Kleinunternehmer, wenn dein Gesamtumsatz 2025 nicht über 25.000 € lag und dein Umsatz 2026 die Grenze von 100.000 € nicht überschreitet. Diese Grenzen gelten seit dem 1. Januar 2025 unverändert."}}, {"@type": "Question", "name": "Was passiert, wenn ich mitten im Jahr über 100.000 € komme?", "acceptedAnswer": {"@type": "Answer", "text": "Seit 2025 endet die Kleinunternehmerregelung sofort mit dem Umsatz, durch den die Grenze von 100.000 € überschritten wird. Ab dieser Rechnung musst du Umsatzsteuer ausweisen. Früher galt die Regelung bis zum Jahresende weiter, das ist vorbei."}}, {"@type": "Question", "name": "Welche Grenze gilt im Gründungsjahr?", "acceptedAnswer": {"@type": "Answer", "text": "Im Jahr der Gründung darfst du höchstens 25.000 € Umsatz machen. Der Umsatz wird dabei nicht auf ein volles Jahr hochgerechnet. Überschreitest du die 25.000 € im Gründungsjahr, endet die Regelung mit dem Umsatz, der die Grenze überschreitet."}}, {"@type": "Question", "name": "Ich habe 2026 mehr als 25.000 € Umsatz. Was heißt das für 2027?", "acceptedAnswer": {"@type": "Answer", "text": "Dann bist du 2027 kein Kleinunternehmer mehr, auch wenn dein Umsatz 2027 wieder niedrig ist. Entscheidend für das Folgejahr ist, dass der Vorjahresumsatz 25.000 € nicht überschritten hat. Du musst ab dem 1. Januar 2027 Umsatzsteuer auf deine Rechnungen schreiben und Umsatzsteuer-Voranmeldungen abgeben."}}, {"@type": "Question", "name": "Zählt der Umsatz brutto oder netto?", "acceptedAnswer": {"@type": "Answer", "text": "Als Kleinunternehmer stellst du keine Umsatzsteuer in Rechnung. Maßgeblich ist daher einfach die Summe deiner Einnahmen aus steuerbaren Umsätzen. Der Verkauf von Anlagevermögen, zum Beispiel deines alten Firmenwagens, zählt nicht mit. Wenn du im Vorjahr noch regelbesteuert warst, zählen die Umsätze ohne Umsatzsteuer."}}, {"@type": "Question", "name": "Lohnt es sich, freiwillig auf die Kleinunternehmerregelung zu verzichten?", "acceptedAnswer": {"@type": "Answer", "text": "Das kann sich lohnen, wenn du vor allem für Unternehmen arbeitest und hohe Anschaffungen hast. Dann bekommst du die Vorsteuer aus deinen Einkäufen zurück, und deine Geschäftskunden stört die Umsatzsteuer nicht, weil sie sie selbst erstattet bekommen. Bei Privatkunden ist die Kleinunternehmerregelung meist günstiger. An den Verzicht bist du fünf Jahre gebunden."}}]}</script>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../">Rechner<span>ei</span></a>
+    <nav class="main">
+      <a href="../stundensatz-rechner/">Stundensatz</a>
+      <a href="../rechnung-erstellen/">Rechnung</a>
+      <a href="../mehrwertsteuer-rechner/">MwSt</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="../">Startseite</a> › Kleinunternehmer-Check</div>
+    <h1>Kleinunternehmer-Check: Bist du noch unter der Grenze?</h1>
+    <p class="lead">Seit 2025 gelten neue Umsatzgrenzen: 25.000 € im Vorjahr und 100.000 € im laufenden Jahr. Gib deine Umsätze ein, und der Rechner zeigt dir, ob du Kleinunternehmer bleibst und wie viel Luft du noch hast.</p>
+    <div class="card tool" id="calc">
+  <div class="grid">
+    <div>
+      <label for="jahr">Für welches Jahr prüfen?</label>
+      <select id="jahr"></select>
+    </div>
+    <div>
+      <label>Hast du in diesem Jahr gegründet?</label>
+      <div class="radio-row">
+        <label><input type="radio" name="gruendung" value="nein" checked> Nein</label>
+        <label><input type="radio" name="gruendung" value="ja"> Ja</label>
+      </div>
+    </div>
+    <div id="vorjahr-box">
+      <label for="vorjahr">Umsatz im Vorjahr (€)</label>
+      <input id="vorjahr" inputmode="decimal" value="18000">
+    </div>
+    <div>
+      <label for="aktuell">Umsatz im geprüften Jahr (€)<span class="hint">Bisher plus erwartet bis Jahresende</span></label>
+      <input id="aktuell" inputmode="decimal" value="22000">
+    </div>
+  </div>
+  <div class="result" id="out" aria-live="polite"></div>
+</div>
+
+<section class="seo-content">
+  <h2>Die Kleinunternehmerregelung seit 2025 im Überblick</h2>
+  <table class="data">
+    <tr><th></th><th>bis 2024</th><th>seit 2025</th></tr>
+    <tr><td>Grenze Vorjahr</td><td>22.000 €</td><td>25.000 €</td></tr>
+    <tr><td>Grenze laufendes Jahr</td><td>50.000 € (Prognose)</td><td>100.000 € (tatsächlich)</td></tr>
+    <tr><td>Überschreiten im laufenden Jahr</td><td>Regelung gilt bis Jahresende weiter</td><td>Regelung endet sofort</td></tr>
+    <tr><td>Gründungsjahr</td><td>22.000 € (hochgerechnet)</td><td>25.000 € (nicht hochgerechnet)</td></tr>
+  </table>
+
+  <h2>Was du als Kleinunternehmer auf die Rechnung schreiben musst</h2>
+  <p>Als Kleinunternehmer darfst du keine Umsatzsteuer ausweisen. Auf jede Rechnung gehört stattdessen ein Hinweis wie: <em>„Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.“</em> Weist du trotzdem Umsatzsteuer aus, schuldest du sie dem Finanzamt. Mit unserem <a href="../rechnung-erstellen/">kostenlosen Rechnungsgenerator</a> wird der Hinweis automatisch eingefügt.</p>
+
+  <h2>Kleinunternehmer und E-Rechnung</h2>
+  <p>Kleinunternehmer müssen keine E-Rechnungen ausstellen. Empfangen können musst du sie aber trotzdem, wenn dir andere Unternehmen welche schicken. Ein normales E-Mail-Postfach reicht dafür. Ob die E-Rechnungspflicht für dich gilt, prüfst du mit dem <a href="../e-rechnung-pflicht-check/">E-Rechnung-Check</a>.</p>
+</section>
+    <aside class="promo no-print">
+  <h2>Das Selbstständigen-Starterpaket für Excel &amp; Google Sheets</h2>
+  <p>Alles, was du für Rechnungen, Kalkulation und Steuerrücklagen brauchst, in einer Datei. Kein Abo und keine Anmeldung, die Datei gehört dir.</p>
+  <ul>
+    <li><strong>Rechnungsvorlage</strong> mit automatischer Summe, MwSt. und Kleinunternehmer-Option</li>
+    <li><strong>Einnahmen-Überschuss-Tabelle (EÜR)</strong> mit Monats- und Jahresübersicht</li>
+    <li><strong>Stundensatz-Kalkulator</strong> mit allen Kosten und realistischen Arbeitstagen</li>
+    <li><strong>Steuerrücklagen-Planer</strong>, damit dich die Nachzahlung nicht überrascht</li>
+    <li><strong>Kleinunternehmer-Ampel</strong>, die dich warnt, bevor du die Umsatzgrenze überschreitest</li>
+  </ul>
+  <p class="price">19 € <span class="hint" style="display:inline">einmalig, sofortiger Download</span></p>
+  <a class="btn" href="#produkt-bald-verfuegbar" rel="nofollow">Starterpaket ansehen →</a>
+</aside>
+
+    <section class="seo-content"><h2>Häufige Fragen</h2>
+<details><summary>Wie hoch ist die Kleinunternehmergrenze 2026?</summary><p>Du bist 2026 Kleinunternehmer, wenn dein Gesamtumsatz 2025 nicht über 25.000 € lag und dein Umsatz 2026 die Grenze von 100.000 € nicht überschreitet. Diese Grenzen gelten seit dem 1. Januar 2025 unverändert.</p></details>
+<details><summary>Was passiert, wenn ich mitten im Jahr über 100.000 € komme?</summary><p>Seit 2025 endet die Kleinunternehmerregelung sofort mit dem Umsatz, durch den die Grenze von 100.000 € überschritten wird. Ab dieser Rechnung musst du Umsatzsteuer ausweisen. Früher galt die Regelung bis zum Jahresende weiter, das ist vorbei.</p></details>
+<details><summary>Welche Grenze gilt im Gründungsjahr?</summary><p>Im Jahr der Gründung darfst du höchstens 25.000 € Umsatz machen. Der Umsatz wird dabei nicht auf ein volles Jahr hochgerechnet. Überschreitest du die 25.000 € im Gründungsjahr, endet die Regelung mit dem Umsatz, der die Grenze überschreitet.</p></details>
+<details><summary>Ich habe 2026 mehr als 25.000 € Umsatz. Was heißt das für 2027?</summary><p>Dann bist du 2027 kein Kleinunternehmer mehr, auch wenn dein Umsatz 2027 wieder niedrig ist. Entscheidend für das Folgejahr ist, dass der Vorjahresumsatz 25.000 € nicht überschritten hat. Du musst ab dem 1. Januar 2027 Umsatzsteuer auf deine Rechnungen schreiben und Umsatzsteuer-Voranmeldungen abgeben.</p></details>
+<details><summary>Zählt der Umsatz brutto oder netto?</summary><p>Als Kleinunternehmer stellst du keine Umsatzsteuer in Rechnung. Maßgeblich ist daher einfach die Summe deiner Einnahmen aus steuerbaren Umsätzen. Der Verkauf von Anlagevermögen, zum Beispiel deines alten Firmenwagens, zählt nicht mit. Wenn du im Vorjahr noch regelbesteuert warst, zählen die Umsätze ohne Umsatzsteuer.</p></details>
+<details><summary>Lohnt es sich, freiwillig auf die Kleinunternehmerregelung zu verzichten?</summary><p>Das kann sich lohnen, wenn du vor allem für Unternehmen arbeitest und hohe Anschaffungen hast. Dann bekommst du die Vorsteuer aus deinen Einkäufen zurück, und deine Geschäftskunden stört die Umsatzsteuer nicht, weil sie sie selbst erstattet bekommen. Bei Privatkunden ist die Kleinunternehmerregelung meist günstiger. An den Verzicht bist du fünf Jahre gebunden.</p></details>
+</section>
+    <section class="seo-content"><h2>Weitere kostenlose Rechner</h2><ul class="tools-list"><li><a href="../rechnung-erstellen/"><div class="card"><strong>Rechnungsgenerator</strong><span>Rechnung online schreiben und als PDF speichern, mit allen Pflichtangaben und Kleinunternehmer-Option.</span></div></a></li><li><a href="../stundensatz-rechner/"><div class="card"><strong>Stundensatz-Rechner</strong><span>Wie viel musst du pro Stunde verlangen, damit am Ende genug übrig bleibt?</span></div></a></li><li><a href="../e-rechnung-pflicht-check/"><div class="card"><strong>E-Rechnung-Check</strong><span>Ab wann musst du E-Rechnungen verschicken? Deine persönliche Frist in 4 Fragen.</span></div></a></li><li><a href="../mehrwertsteuer-rechner/"><div class="card"><strong>Mehrwertsteuer-Rechner</strong><span>Netto in Brutto und Brutto in Netto umrechnen, mit 19 % oder 7 %.</span></div></a></li></ul></section>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <p>
+      <a href="../impressum/">Impressum</a>
+      <a href="../datenschutz/">Datenschutz</a>
+    </p>
+    <p>© 2026 Rechnerei. Alle Rechner sind kostenlos und werden direkt in deinem Browser berechnet. Deine Eingaben werden nicht an uns oder Dritte übertragen. Die Ergebnisse sind unverbindliche Orientierungswerte und ersetzen keine Steuer- oder Rechtsberatung.</p>
+  </div>
+</footer>
+<script src="../assets/common.js"></script>
+<script src="../assets/kleinunternehmer.js"></script>
+</body>
+</html>

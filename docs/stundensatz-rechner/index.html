@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stundensatz berechnen für Selbstständige – kostenloser Rechner 2026</title>
+<meta name="description" content="Stundensatz-Rechner für Selbstständige und Freelancer: Berechne aus Wunschnetto, Kosten, Versicherungen und Urlaub deinen Mindest-Stundensatz und Tagessatz. Kostenlos, ohne Anmeldung.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://anthonycontent.github.io/claude-code/stundensatz-rechner/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Stundensatz berechnen für Selbstständige – kostenloser Rechner 2026">
+<meta property="og:description" content="Stundensatz-Rechner für Selbstständige und Freelancer: Berechne aus Wunschnetto, Kosten, Versicherungen und Urlaub deinen Mindest-Stundensatz und Tagessatz. Kostenlos, ohne Anmeldung.">
+<meta property="og:url" content="https://anthonycontent.github.io/claude-code/stundensatz-rechner/">
+<meta property="og:locale" content="de_DE">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231f6f4a'/><text x='50' y='70' font-size='60' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'>R</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie berechne ich meinen Stundensatz als Selbstständiger?", "acceptedAnswer": {"@type": "Answer", "text": "Du rechnest rückwärts: Zuerst legst du fest, wie viel du privat netto zum Leben brauchst. Darauf kommen Kranken- und Rentenversicherung, Einkommensteuer und deine Betriebskosten. Die Summe teilst du durch die Stunden, die du im Jahr tatsächlich abrechnen kannst. Das sind deutlich weniger als die Stunden, die du arbeitest."}}, {"@type": "Question", "name": "Warum ist mein Stundensatz so viel höher als mein früherer Stundenlohn?", "acceptedAnswer": {"@type": "Answer", "text": "Als Angestellter zahlt dein Arbeitgeber rund die Hälfte der Sozialversicherung, Urlaub, Krankheitstage und Arbeitsmittel. Als Selbstständiger musst du all das selbst finanzieren. Außerdem kannst du nicht jede Arbeitsstunde abrechnen, denn Akquise, Buchhaltung und Angebote schreiben bezahlt dir niemand. Ein Stundensatz von etwa dem Doppelten bis Dreifachen deines früheren Bruttostundenlohns ist deshalb normal."}}, {"@type": "Question", "name": "Wie viele Stunden kann ich realistisch abrechnen?", "acceptedAnswer": {"@type": "Answer", "text": "Die meisten Selbstständigen können nur 50 bis 70 Prozent ihrer Arbeitszeit abrechnen. Der Rest geht für Kundengewinnung, Verwaltung, Weiterbildung und Leerlauf zwischen Aufträgen drauf. Wer neu startet, sollte eher mit 50 Prozent rechnen."}}, {"@type": "Question", "name": "Welchen Steuersatz soll ich eintragen?", "acceptedAnswer": {"@type": "Answer", "text": "Der Rechner nutzt einen vereinfachten Durchschnittssteuersatz auf deinen Gewinn. Bei einem Gewinn von 40.000 bis 60.000 Euro liegt die durchschnittliche Belastung durch Einkommensteuer und Solidaritätszuschlag für Alleinstehende grob bei 15 bis 25 Prozent. 25 Prozent ist eine vorsichtige Annahme, die einen Puffer lässt. Gewerbesteuer fällt für Einzelunternehmer meist erst bei höheren Gewinnen an und wird größtenteils auf die Einkommensteuer angerechnet."}}, {"@type": "Question", "name": "Ist der Stundensatz netto oder brutto?", "acceptedAnswer": {"@type": "Answer", "text": "Das Ergebnis ist ein Netto-Stundensatz, also ohne Umsatzsteuer. Wenn du nicht Kleinunternehmer bist, schlägst du auf deine Rechnung noch 19 Prozent Umsatzsteuer auf und führst sie ans Finanzamt ab. Der Rechner zeigt dir beide Werte an."}}]}</script>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../">Rechner<span>ei</span></a>
+    <nav class="main">
+      <a href="../stundensatz-rechner/">Stundensatz</a>
+      <a href="../rechnung-erstellen/">Rechnung</a>
+      <a href="../mehrwertsteuer-rechner/">MwSt</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="../">Startseite</a> › Stundensatz-Rechner</div>
+    <h1>Stundensatz-Rechner für Selbstständige</h1>
+    <p class="lead">Gib ein, wie viel du privat zum Leben brauchst. Der Rechner zeigt dir, welchen Stundensatz du verlangen musst, damit nach Kosten, Versicherungen und Steuern genug übrig bleibt.</p>
+    <div class="card tool" id="calc">
+  <div class="grid">
+    <div>
+      <label for="netto">Wunsch-Netto pro Monat (€)<span class="hint">Was du privat zum Leben ausgeben willst</span></label>
+      <input id="netto" inputmode="decimal" value="3000">
+    </div>
+    <div>
+      <label for="kosten">Betriebskosten pro Monat (€)<span class="hint">Software, Büro, Auto, Telefon, Werkzeug …</span></label>
+      <input id="kosten" inputmode="decimal" value="400">
+    </div>
+    <div>
+      <label for="vers">Kranken- &amp; Rentenversicherung pro Monat (€)<span class="hint">Freiwillig gesetzlich ab ca. 250 €, oft mehr</span></label>
+      <input id="vers" inputmode="decimal" value="750">
+    </div>
+    <div>
+      <label for="steuer">Steuersatz auf den Gewinn (%)<span class="hint">Vorsichtige Schätzung, siehe FAQ</span></label>
+      <input id="steuer" inputmode="decimal" value="25">
+    </div>
+    <div>
+      <label for="urlaub">Urlaubstage pro Jahr</label>
+      <input id="urlaub" inputmode="numeric" value="25">
+    </div>
+    <div>
+      <label for="krank">Krankheitstage pro Jahr<span class="hint">Durchschnitt in Deutschland: ca. 10–15</span></label>
+      <input id="krank" inputmode="numeric" value="10">
+    </div>
+    <div>
+      <label for="feiertage">Feiertage (an Werktagen)</label>
+      <input id="feiertage" inputmode="numeric" value="10">
+    </div>
+    <div>
+      <label for="stunden">Arbeitsstunden pro Tag</label>
+      <input id="stunden" inputmode="decimal" value="8">
+    </div>
+    <div>
+      <label for="quote">Davon abrechenbar (%)<span class="hint">Rest: Akquise, Buchhaltung, Leerlauf</span></label>
+      <input id="quote" inputmode="decimal" value="65">
+    </div>
+  </div>
+
+  <div class="result" id="out" aria-live="polite"></div>
+</div>
+
+<section class="seo-content">
+  <h2>So rechnet der Stundensatz-Rechner</h2>
+  <p>Der Rechner geht rückwärts vor, genau so, wie du es auch auf einem Blatt Papier machen würdest:</p>
+  <ol>
+    <li><strong>Privater Bedarf:</strong> Dein Wunsch-Netto mal 12 ergibt, was dir im Jahr zum Leben bleiben soll.</li>
+    <li><strong>Steuern und Versicherungen:</strong> Darauf kommen Kranken- und Rentenversicherung sowie die Einkommensteuer auf deinen Gewinn. Daraus ergibt sich der Gewinn, den du vor Steuern brauchst.</li>
+    <li><strong>Betriebskosten:</strong> Alles, was dein Geschäft kostet, muss zusätzlich über den Umsatz hereinkommen.</li>
+    <li><strong>Abrechenbare Stunden:</strong> Von 260 Werktagen im Jahr gehen Urlaub, Krankheit und Feiertage ab. Von den übrigen Arbeitsstunden ist nur der abrechenbare Anteil bezahlte Zeit.</li>
+    <li><strong>Stundensatz:</strong> Benötigter Umsatz geteilt durch abrechenbare Stunden.</li>
+  </ol>
+
+  <h2>Beispiel: So viel muss ein Freelancer verlangen</h2>
+  <p>Mit den voreingestellten Werten (3.000 € Wunsch-Netto, 400 € Kosten, 750 € Versicherungen, 25 % Steuern) braucht man rund 62.000 € Umsatz im Jahr. Bei 215 Arbeitstagen und 65 % abrechenbarer Zeit sind das rund 1.120 bezahlte Stunden, also ein Stundensatz von gut 55 € netto. Viele Gründer starten mit 35 oder 40 € und merken erst nach dem ersten Steuerbescheid, dass das nicht reicht.</p>
+
+  <h2>Typische Fehler bei der Preiskalkulation</h2>
+  <ul>
+    <li><strong>Mit 40 Stunden pro Woche rechnen.</strong> Abrechenbar sind meist nur 25 bis 30 davon.</li>
+    <li><strong>Die Krankenversicherung vergessen.</strong> Als Selbstständiger zahlst du den vollen Beitrag allein, inklusive des früheren Arbeitgeberanteils.</li>
+    <li><strong>Keine Rücklage für Steuern bilden.</strong> Die Einkommensteuer wird oft erst ein bis zwei Jahre später fällig, dann aber zusammen mit Vorauszahlungen.</li>
+    <li><strong>Sich am Stundenlohn von Angestellten orientieren.</strong> Ein Angestellter mit 25 € brutto pro Stunde kostet seinen Arbeitgeber über 30 € und hat bezahlten Urlaub.</li>
+  </ul>
+</section>
+    <aside class="promo no-print">
+  <h2>Das Selbstständigen-Starterpaket für Excel &amp; Google Sheets</h2>
+  <p>Alles, was du für Rechnungen, Kalkulation und Steuerrücklagen brauchst, in einer Datei. Kein Abo und keine Anmeldung, die Datei gehört dir.</p>
+  <ul>
+    <li><strong>Rechnungsvorlage</strong> mit automatischer Summe, MwSt. und Kleinunternehmer-Option</li>
+    <li><strong>Einnahmen-Überschuss-Tabelle (EÜR)</strong> mit Monats- und Jahresübersicht</li>
+    <li><strong>Stundensatz-Kalkulator</strong> mit allen Kosten und realistischen Arbeitstagen</li>
+    <li><strong>Steuerrücklagen-Planer</strong>, damit dich die Nachzahlung nicht überrascht</li>
+    <li><strong>Kleinunternehmer-Ampel</strong>, die dich warnt, bevor du die Umsatzgrenze überschreitest</li>
+  </ul>
+  <p class="price">19 € <span class="hint" style="display:inline">einmalig, sofortiger Download</span></p>
+  <a class="btn" href="#produkt-bald-verfuegbar" rel="nofollow">Starterpaket ansehen →</a>
+</aside>
+
+    <section class="seo-content"><h2>Häufige Fragen</h2>
+<details><summary>Wie berechne ich meinen Stundensatz als Selbstständiger?</summary><p>Du rechnest rückwärts: Zuerst legst du fest, wie viel du privat netto zum Leben brauchst. Darauf kommen Kranken- und Rentenversicherung, Einkommensteuer und deine Betriebskosten. Die Summe teilst du durch die Stunden, die du im Jahr tatsächlich abrechnen kannst. Das sind deutlich weniger als die Stunden, die du arbeitest.</p></details>
+<details><summary>Warum ist mein Stundensatz so viel höher als mein früherer Stundenlohn?</summary><p>Als Angestellter zahlt dein Arbeitgeber rund die Hälfte der Sozialversicherung, Urlaub, Krankheitstage und Arbeitsmittel. Als Selbstständiger musst du all das selbst finanzieren. Außerdem kannst du nicht jede Arbeitsstunde abrechnen, denn Akquise, Buchhaltung und Angebote schreiben bezahlt dir niemand. Ein Stundensatz von etwa dem Doppelten bis Dreifachen deines früheren Bruttostundenlohns ist deshalb normal.</p></details>
+<details><summary>Wie viele Stunden kann ich realistisch abrechnen?</summary><p>Die meisten Selbstständigen können nur 50 bis 70 Prozent ihrer Arbeitszeit abrechnen. Der Rest geht für Kundengewinnung, Verwaltung, Weiterbildung und Leerlauf zwischen Aufträgen drauf. Wer neu startet, sollte eher mit 50 Prozent rechnen.</p></details>
+<details><summary>Welchen Steuersatz soll ich eintragen?</summary><p>Der Rechner nutzt einen vereinfachten Durchschnittssteuersatz auf deinen Gewinn. Bei einem Gewinn von 40.000 bis 60.000 Euro liegt die durchschnittliche Belastung durch Einkommensteuer und Solidaritätszuschlag für Alleinstehende grob bei 15 bis 25 Prozent. 25 Prozent ist eine vorsichtige Annahme, die einen Puffer lässt. Gewerbesteuer fällt für Einzelunternehmer meist erst bei höheren Gewinnen an und wird größtenteils auf die Einkommensteuer angerechnet.</p></details>
+<details><summary>Ist der Stundensatz netto oder brutto?</summary><p>Das Ergebnis ist ein Netto-Stundensatz, also ohne Umsatzsteuer. Wenn du nicht Kleinunternehmer bist, schlägst du auf deine Rechnung noch 19 Prozent Umsatzsteuer auf und führst sie ans Finanzamt ab. Der Rechner zeigt dir beide Werte an.</p></details>
+</section>
+    <section class="seo-content"><h2>Weitere kostenlose Rechner</h2><ul class="tools-list"><li><a href="../rechnung-erstellen/"><div class="card"><strong>Rechnungsgenerator</strong><span>Rechnung online schreiben und als PDF speichern, mit allen Pflichtangaben und Kleinunternehmer-Option.</span></div></a></li><li><a href="../kleinunternehmer-rechner/"><div class="card"><strong>Kleinunternehmer-Check</strong><span>Gilt für dich die Kleinunternehmerregelung noch, und wie viel Luft hast du bis zur Grenze?</span></div></a></li><li><a href="../e-rechnung-pflicht-check/"><div class="card"><strong>E-Rechnung-Check</strong><span>Ab wann musst du E-Rechnungen verschicken? Deine persönliche Frist in 4 Fragen.</span></div></a></li><li><a href="../mehrwertsteuer-rechner/"><div class="card"><strong>Mehrwertsteuer-Rechner</strong><span>Netto in Brutto und Brutto in Netto umrechnen, mit 19 % oder 7 %.</span></div></a></li></ul></section>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <p>
+      <a href="../impressum/">Impressum</a>
+      <a href="../datenschutz/">Datenschutz</a>
+    </p>
+    <p>© 2026 Rechnerei. Alle Rechner sind kostenlos und werden direkt in deinem Browser berechnet. Deine Eingaben werden nicht an uns oder Dritte übertragen. Die Ergebnisse sind unverbindliche Orientierungswerte und ersetzen keine Steuer- oder Rechtsberatung.</p>
+  </div>
+</footer>
+<script src="../assets/common.js"></script>
+<script src="../assets/stundensatz.js"></script>
+</body>
+</html>

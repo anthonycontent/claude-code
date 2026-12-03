@@ -18,6 +18,6 @@ PRODUCT_PRICE = "19 €"
 OPERATOR = {
     "name": "Anthony Heise",
     "street": "Wendenschloßstraße 121",
-    "city": "[PLZ ORT]",
+    "city": "12557 Berlin",
     "email": "anthonyheise.business@gmail.com",
 }

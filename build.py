@@ -137,6 +137,10 @@ def main():
         shutil.rmtree(OUT)
     OUT.mkdir()
     shutil.copytree(SRC / "assets", OUT / "assets")
+    # Files copied verbatim to the site root (e.g. search engine verification).
+    if (SRC / "static").exists():
+        for f in (SRC / "static").iterdir():
+            shutil.copy(f, OUT / f.name)
 
     for page in pages:
         target = OUT / url_for(page["slug"]) / "index.html"

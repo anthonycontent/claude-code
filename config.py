@@ -10,14 +10,14 @@ BASE_URL = "https://anthonycontent.github.io/claude-code/"
 CUSTOM_DOMAIN = ""
 
 # Link to the paid product on Gumroad/Payhip. Replace after the product is live.
-PRODUCT_URL = "#produkt-bald-verfuegbar"
+PRODUCT_URL = "https://anthonyportfolios.gumroad.com/l/tvxxtj"
 PRODUCT_PRICE = "19 €"
 
 # Impressum data (required by § 5 DDG). MUST be filled in with real data
 # before the site is made public.
 OPERATOR = {
-    "name": "[VORNAME NACHNAME]",
-    "street": "[STRASSE NR.]",
+    "name": "Anthony Heise",
+    "street": "Wendenschloßstraße 121",
     "city": "[PLZ ORT]",
-    "email": "[E-MAIL-ADRESSE]",
+    "email": "anthonyheise.business@gmail.com",
 }

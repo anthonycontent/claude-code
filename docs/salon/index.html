@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anthony Heise salon profiles</title>
+<meta name="claude:search" content="A one-page website for a small service that looks after Google Business Profiles for beauty and hair salons in the UK: review replies, weekly posts and up-to-date details. Blush pink and espresso with a cobalt accent, a large illustrated profile card with a review and reply, a short how-it-works sequence, one price and a contact section. Similar to a freelancer or studio landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4d8d2,#231518);--ink:light-dark(#2a1a1d,#f6e6e2);--soft:light-dark(#5b4247,#c9aeb0);--card:light-dark(#fffaf8,#2f1d21);--line:light-dark(#e2bdb5,#4a2e34);--deep:light-dark(#2a1a1d,#140b0d);--on-deep:#f6e6e2;--acc:light-dark(#1f3fd6,#7f97ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,4.6vw,48px)}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,96px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--acc);color:#fff;text-decoration:none;font-weight:700}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:24px;min-height:64px;padding:0 max(5vw,16px);max-width:none}
+nav b{font-family:"DM Serif Display",serif;font-weight:400;font-size:22px;margin-right:auto}
+nav a{text-decoration:none;font-weight:500}
+nav .links{display:flex;gap:22px}
+@media(max-width:640px){nav .links{display:none}}
+nav .btn{min-height:40px;padding:0 18px;font-size:15px}
+</style>
+<nav><div class="wrap">
+  <b>Anthony Heise</b>
+  <div class="links"><a href="#what">What I do</a><a href="#how">How it starts</a><a href="#price">Price</a></div>
+  <a class="btn" href="#contact">Get in touch</a>
+</div></nav>
+
+<style>
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,72px);align-items:center}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(40px,6vw,64px)}
+.hero .lede{margin:22px 0 30px;font-size:19px;color:var(--soft);max-width:34em}
+.hero .note{margin-top:16px;font-size:15px;color:var(--soft)}
+.prof{position:relative;background:var(--card);border-radius:28px;padding:22px 22px 150px;box-shadow:0 30px 60px -30px rgba(60,20,30,.45),0 2px 0 var(--line)}
+.prof .cover{height:150px;border-radius:18px;background:linear-gradient(160deg,#c98b7f,#8c4f4a);position:relative;overflow:hidden}
+.prof .cover i{position:absolute;border-radius:50%;background:rgba(255,240,235,.18)}
+.prof .head{display:flex;gap:14px;align-items:center;margin:-34px 0 0 16px;position:relative}
+.prof .logo{width:68px;height:68px;border-radius:50%;background:var(--deep);color:var(--on-deep);display:grid;place-items:center;font-family:"DM Serif Display",serif;font-size:28px;border:4px solid var(--card)}
+.prof .nm{padding-top:30px}
+.prof .nm h3{font-size:24px}
+.prof .stars{color:#e0a100;letter-spacing:1px}
+.prof .meta{font-size:14px;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.chips span{font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line)}
+.chips .on{background:var(--acc);border-color:var(--acc);color:#fff}
+.rev{border-top:1px solid var(--line);padding-top:14px;font-size:15px}
+.rev .who{font-weight:700}
+.reply{margin-top:12px;padding:12px 14px;border-radius:14px;border-left:3px solid var(--acc);background:light-dark(#eef1ff,#262a4a)}
+.reply b{display:block;font-size:13px;color:var(--acc)}
+.post{position:absolute;right:-10px;bottom:-30px;width:min(210px,46%);background:var(--deep);color:var(--on-deep);border-radius:18px;padding:14px;font-size:14px;box-shadow:0 20px 40px -20px rgba(0,0,0,.5);transform:rotate(3deg)}
+.post .ph{height:70px;border-radius:10px;background:linear-gradient(135deg,#e8b4a8,#b5706a);margin-bottom:10px}
+@media(max-width:520px){.prof{padding-bottom:22px}.post{position:static;width:auto;transform:none;margin-top:16px}}
+.sample{font-size:13px;color:var(--soft);margin-top:40px;text-align:right}
+</style>
+<header class="band hero"><div class="wrap">
+  <div>
+    <h1>Your salon’s Google profile, looked after.</h1>
+    <p class="lede">I write warm, personal replies to every review, post your work every week and keep your hours and services right, so the people searching for a salon near them pick yours.</p>
+    <a class="btn" href="#contact">Ask for free sample replies</a>
+    <p class="note">For beauty and hair salons across the UK. Nothing for you to set up.</p>
+  </div>
+  <div>
+    <div class="prof" aria-label="Illustration of a salon’s Google profile with a review and a reply">
+      <div class="cover"><i style="width:180px;height:180px;left:-40px;top:-60px"></i><i style="width:120px;height:120px;right:30px;top:40px"></i><i style="width:60px;height:60px;right:-10px;top:-10px"></i></div>
+      <div class="head"><div class="logo">B</div><div class="nm"><h3>Bloom Hair &amp; Beauty</h3><div class="meta"><span class="stars">★★★★★</span> 4.9 · 212 reviews · Beauty salon</div></div></div>
+      <div class="chips"><span class="on">Overview</span><span>Reviews</span><span>Updates</span><span>Open until 7 pm</span></div>
+      <div class="rev">
+        <div class="who">Hannah R. <span class="stars">★★★★★</span></div>
+        <p>Best gel nails I’ve had in years, and Sophie made me feel so welcome.</p>
+        <div class="reply"><b>Reply from the owner</b>Thank you so much, Hannah! Sophie will be thrilled. See you for your next set, and do try the new winter shades.</div>
+      </div>
+      <div class="post"><div class="ph"></div>New this week: winter shades are in. Book online or call us.</div>
+    </div>
+    <p class="sample">Example profile for illustration</p>
+  </div>
+</div></header>
+
+<style>
+#what{background:var(--deep);color:var(--on-deep)}
+#what h2{max-width:16em}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:48px}
+@media(max-width:820px){.three{grid-template-columns:minmax(0,1fr)}}
+.three h3{font-size:28px;margin-bottom:12px}
+.three p{color:#d9c2c0}
+.three .n{font-family:"DM Serif Display",serif;font-size:64px;line-height:1;color:#ffb3a7;margin-bottom:10px}
+</style>
+<section id="what" class="band"><div class="wrap">
+  <h2>Clients read your Google profile before they ever book. I keep it working for you.</h2>
+  <div class="three">
+    <div><div class="n">Every</div><h3>Review replies</h3><p>Each new review gets a personal reply within two working days, written in your salon’s voice. Thoughtful answers to the rare unhappy one, too.</p></div>
+    <div><div class="n">Weekly</div><h3>Posts</h3><p>A fresh update every week: new treatments, offers, seasonal looks and quiet slots you want filled. Your profile always looks open and busy.</p></div>
+    <div><div class="n">Always</div><h3>Correct details</h3><p>Opening hours, bank holidays, services, prices and booking links kept up to date, so nobody turns up to a closed door.</p></div>
+  </div>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px;counter-reset:s}
+@media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps div{background:var(--card);border-radius:22px;padding:26px;position:relative}
+.steps div::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;margin-bottom:18px}
+.steps h3{font-size:26px;margin-bottom:10px}
+.steps p{color:var(--soft)}
+#how .intro{max-width:36em;margin-top:16px;color:var(--soft)}
+</style>
+<section id="how" class="band"><div class="wrap">
+  <h2>It starts with a free sample.</h2>
+  <p class="intro">You see exactly what you would get before you spend anything.</p>
+  <div class="steps">
+    <div><h3>I write a few replies</h3><p>Send me your salon’s name and I’ll write replies to some of your unanswered reviews, free. Paste them in yourself or ignore them.</p></div>
+    <div><h3>You add me as a manager</h3><p>If you like them, you invite me as a manager from your own Google profile. You never share a password and can remove me any time.</p></div>
+    <div><h3>Your profile stays looked after</h3><p>Replies, weekly posts and updates carry on every month. You get a short summary of what was done.</p></div>
+  </div>
+</div></section>
+
+<style>
+#price{background:var(--card)}
+#price .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+@media(max-width:820px){#price .wrap{grid-template-columns:minmax(0,1fr)}}
+.amt{font-family:"DM Serif Display",serif;font-size:clamp(72px,11vw,128px);line-height:1}
+.amt small{font-family:Manrope,sans-serif;font-size:20px;color:var(--soft)}
+#price ul{list-style:none;padding:0;margin:0}
+#price li{padding:14px 0;border-bottom:1px solid var(--line);display:flex;gap:12px}
+#price li::before{content:"";flex:none;width:10px;height:10px;margin-top:9px;border-radius:50%;background:var(--acc)}
+#price .fine{margin-top:18px;color:var(--soft);font-size:15px}
+</style>
+<section id="price" class="band"><div class="wrap">
+  <div>
+    <h2>One simple monthly price.</h2>
+    <p class="amt">£149<small> a month</small></p>
+    <p class="fine">No contract. Cancel with one email, any month.</p>
+  </div>
+  <ul>
+    <li>Personal replies to every new review</li>
+    <li>A new post on your profile every week</li>
+    <li>Hours, holidays, services and links kept current</li>
+    <li>A short monthly summary by email</li>
+    <li>One person to talk to, not a call centre</li>
+  </ul>
+</div></section>
+
+<style>
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 48px;margin-top:36px}
+@media(max-width:820px){.faq{grid-template-columns:minmax(0,1fr)}}
+.faq details{border-bottom:1px solid var(--line);padding:16px 0}
+.faq summary{cursor:pointer;font-weight:700;min-height:28px}
+.faq p{margin-top:10px;color:var(--soft)}
+</style>
+<section class="band"><div class="wrap">
+  <h2>Questions salons ask</h2>
+  <div class="faq">
+    <details><summary>Do I need to give you my Google password?</summary><p>No. Google lets you invite a manager from your own profile. You stay the owner and can remove me whenever you like.</p></details>
+    <details><summary>Will the replies sound like a robot?</summary><p>No. Each reply mentions what the client actually wrote and follows the tone you prefer, friendly or more formal. You can see the free sample first.</p></details>
+    <details><summary>Where do the photos for posts come from?</summary><p>From your website and social media, with your OK, or anything you send over. You never have to make content for me.</p></details>
+    <details><summary>You’re based in Berlin. Does that matter?</summary><p>Not for this work. Everything happens online, in British English, during UK working hours.</p></details>
+  </div>
+</div></section>
+
+<style>
+#contact{background:var(--acc);color:#fff}
+#contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:end}
+@media(max-width:820px){#contact .wrap{grid-template-columns:minmax(0,1fr)}}
+#contact h2{font-size:clamp(36px,5.4vw,60px)}
+#contact p{margin-top:18px;font-size:18px;max-width:30em;opacity:.92}
+.mail{display:block;background:#fff;color:#1a1a2e;border-radius:22px;padding:24px;text-decoration:none}
+.mail span{display:block;font-size:14px;opacity:.7}
+.mail b{font-size:clamp(18px,2.4vw,24px);overflow-wrap:anywhere}
+#contact .btn{background:#fff;color:var(--acc);margin-top:16px}
+#copy{border:0;cursor:pointer;font:inherit}
+</style>
+<section id="contact" class="band"><div class="wrap">
+  <div>
+    <h2>Want to see a few replies written for your salon?</h2>
+    <p>Email me your salon’s name. I’ll send sample replies to your unanswered reviews within a day, free and with no obligation.</p>
+  </div>
+  <div>
+    <a class="mail" href="mailto:anthonyheise08@gmail.com?subject=Free%20sample%20replies"><span>Email</span><b>anthonyheise08@gmail.com</b></a>
+    <button class="btn" id="copy" type="button">Copy email address</button>
+  </div>
+</div></section>
+
+<style>
+footer{background:var(--deep);color:#d9c2c0;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+footer b{color:var(--on-deep);font-family:"DM Serif Display",serif;font-weight:400;font-size:20px}
+</style>
+<footer class="band"><div class="wrap">
+  <div><b>Anthony Heise</b><br>Google profile care for beauty and hair salons</div>
+  <div>Anthony Heise, Berlin, Germany<br>anthonyheise08@gmail.com</div>
+</div></footer>
+
+<script>
+{
+  const b=document.getElementById('copy');
+  b.addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText('anthonyheise08@gmail.com');b.textContent='Copied'}
+    catch(e){b.textContent='anthonyheise08@gmail.com'}
+    setTimeout(()=>b.textContent='Copy email address',2200);
+  });
+}
+</script>
+</body>
+</html>

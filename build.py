@@ -141,6 +141,11 @@ def main():
     if (SRC / "static").exists():
         for f in (SRC / "static").iterdir():
             shutil.copy(f, OUT / f.name)
+    # Separate standalone sites, copied as folders (e.g. src/sites/salon -> /salon/).
+    if (SRC / "sites").exists():
+        for d in (SRC / "sites").iterdir():
+            if d.is_dir():
+                shutil.copytree(d, OUT / d.name)
 
     for page in pages:
         target = OUT / url_for(page["slug"]) / "index.html"
